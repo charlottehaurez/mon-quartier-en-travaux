@@ -2,13 +2,59 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Mon Quartier en Travaux</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6fa;
+        }
+
+        header {
+            background-color: #153C78;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        #map {
+            height: 600px;
+            width: 100%;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>🚧 Mon Quartier en Travaux</h1>
-    <h2>Saint-Genis-Laval</h2>
-    <p>Bienvenue sur le site d'information du chantier !</p>
-    <p>Notre application est en cours de construction.</p>
+
+    <header>
+        <h1>🚧 Mon Quartier en Travaux</h1>
+        <p>Saint-Genis-Laval</p>
+    </header>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        var map = L.map('map').setView(
+            [45.696, 4.793], 15
+        );
+
+        L.tileLayer(
+            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors'
+            }
+        ).addTo(map);
+    </script>
+
 </body>
 </html>
